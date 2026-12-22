@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.inn.demo'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.inn.demo'
+    minSdk 23
+    targetSdk 34
+    versionCode 1
+    versionName '1.0'
+  }
+  buildTypes { debug { debuggable false } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
