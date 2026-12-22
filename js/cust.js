@@ -37,7 +37,7 @@ V.home=()=>{const h=new Date().getHours();const greet=h<12?'صباح الخير'
   <div class="hero-top"><div class="loc" data-act="addrSheet">${ic('pin')}<div><small>التوصيل إلى</small><b>${esc(S.user.addr.area)}، ${esc(S.settings.city)} ▾</b></div></div><button class="ib glass" data-act="go" data-v="notifs">${ic('bell')}${unread?`<i class="badge">${unread}</i>`:''}</button></div>
   <div class="hero-c"><img src="img/logo.png" class="hero-logo" alt=""><h1>${greet}، ${esc(S.user.name||'ضيفنا')}</h1><p>وش نجهز لك اليوم؟</p></div></section>
  <div class="pad up">
-  ${active?`<div class="live rv" data-act="go" data-v="track" data-id="${active.id}"><span class="pulse"></span><div><b>طلبك #${active.no}: ${ST[active.status].n}</b><small>اضغط لمتابعة الطلب</small></div>${ic('chev')}</div>`:''}
+  ${active?`<div class="live rv" data-act="go" data-v="track" data-id="${active.id}"><span class="pulse"></span><div><b>طلبك رقم ${active.no}: ${ST[active.status].n}</b><small>اضغط لمتابعة الطلب</small></div>${ic('chev')}</div>`:''}
   <div class="split rv">
    <button class="sp-card" data-act="tab" data-v="menu">${ph('kabsa')}<div class="sp-sh"></div><div class="sp-t">${ic('menu')}<b>المطعم</b><small>مشاوي · مندي · شوا</small></div></button>
    <button class="sp-card" data-act="tab" data-v="butcher">${ph('cuts')}<div class="sp-sh"></div><div class="sp-t">${ic('knife')}<b>الملحمة</b><small>لحوم طازجة بالكيلو</small></div></button>
