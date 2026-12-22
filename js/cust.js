@@ -24,7 +24,7 @@ V.login=()=>`<div class="login"><div class="lg-top"><div class="ph" style="backg
  <button class="btn red big" data-act="sendOtp">إرسال رمز التحقق</button><button class="link" data-act="guest">الدخول كزائر</button></div></div>`;
 ACT.sendOtp=()=>{const n=$('#lgName').value.trim(),p=$('#lgPhone').value.trim();if(!p){toast('اكتب رقم الجوال','err');return}
  S.user.name=n||'ضيفنا';S.user.tmp=p;
- sheet(`<h3>رمز التحقق</h3><p class="muted">أرسلنا رمز من 4 أرقام إلى +968 ${esc(p)}</p><div class="otp">${[0,1,2,3].map(i=>`<i id="o${i}"></i>`).join('')}</div><p class="muted c small">نسخة تجريبية: الرمز بيتكتب تلقائياً</p>`);
+ sheet(`<h3>رمز التحقق</h3><p class="muted">أرسلنا رمز من 4 أرقام إلى <bdi dir="ltr">+968 ${esc(p)}</bdi></p><div class="otp">${[0,1,2,3].map(i=>`<i id="o${i}"></i>`).join('')}</div><p class="muted c small">نسخة تجريبية: الرمز بيتكتب تلقائياً</p>`);
  '4821'.split('').forEach((d,i)=>setTimeout(()=>{const e=$('#o'+i);if(e){e.textContent=d;e.classList.add('on')}},450+i*260));
  setTimeout(()=>{if(!$('#o3'))return;S.user.phone='+968 '+S.user.tmp;save();closeSheet();go('home',{},{root:true});toast('تم تسجيل الدخول ✓','ok')},1900)};
 ACT.guest=()=>{S.user.name='ضيفنا';S.user.phone='+968 9000 0001';save();go('home',{},{root:true})};
@@ -95,7 +95,7 @@ V.meat=p=>{const m=S.meat.find(x=>x.id===p.id);if(!m)return '';M.mw=M.mw&&M.mwId
   <div class="blk rv"><div class="blk-h">${ic('scale')}<b>الوزن</b><span class="stock ${m.stock<m.min?'low':''}">متوفر ${kg(m.stock)}</span></div>
    <div class="wbox"><svg class="gauge" viewBox="0 0 200 116"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#c99a3e"/><stop offset="1" stop-color="#8c1d2c"/></linearGradient></defs><path d="M20 104a80 80 0 01160 0" fill="none" stroke="#eadfcb" stroke-width="12" stroke-linecap="round"/><path id="garc" d="M20 104a80 80 0 01160 0" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="252" stroke-dashoffset="252"/>${[...Array(11)].map((_,i)=>{const a=Math.PI*(1-i/10);return `<line x1="${100+66*Math.cos(a)}" y1="${104-66*Math.sin(a)}" x2="${100+58*Math.cos(a)}" y2="${104-58*Math.sin(a)}" stroke="#b9a582" stroke-width="2"/>`}).join('')}<g id="gneedle" style="transform-origin:100px 104px"><path d="M100 104L97 106 100 40 103 106z" fill="#3a0a12"/><circle cx="100" cy="104" r="7" fill="#3a0a12"/><circle cx="100" cy="104" r="3" fill="#c99a3e"/></g></svg>
     <div class="wval"><b id="wv">${kg(M.mw)}</b><small id="wp">${omr(m.ppk*M.mw)}</small></div></div>
-   <input type="range" class="wr" id="wr" min="0.5" max="${Math.min(10,Math.max(1,Math.floor(m.stock*2)/2))}" step="0.5" value="${M.mw}" data-inp="mw">
+   <input type="range" dir="ltr" class="wr" id="wr" min="0.5" max="${Math.min(10,Math.max(1,Math.floor(m.stock*2)/2))}" step="0.5" value="${M.mw}" data-inp="mw">
    <div class="chips c">${[0.5,1,2,3,5].map(w=>`<button class="ch ${M.mw===w?'on':''}" data-act="mwq" data-w="${w}">${kg(w)}</button>`).join('')}</div></div>
   <div class="blk rv"><div class="blk-h">${ic('knife')}<b>طريقة التقطيع</b></div><div class="chips">${m.cuts.map(c=>`<button class="ch ${M.mc===c?'on':''}" data-act="mcut" data-c="${c}">${CUTS[c]}</button>`).join('')}</div></div>
   <div class="blk rv"><div class="blk-h">${ic('box')}<b>التغليف</b></div><div class="seg2"><button class="${M.mp==='reg'?'on':''}" data-act="mpack" data-p="reg"><b>عادي</b><small>مجاناً</small></button><button class="${M.mp==='vac'?'on':''}" data-act="mpack" data-p="vac"><b>فاكيوم مبرد</b><small>+ 0.300 ر.ع</small></button></div></div>
@@ -138,7 +138,7 @@ V.cart=()=>{const t=S.otype||'delivery';const o=calc({items:S.cart,type:t,code:M
  if(!S.cart.length)return `${topbar('السلة')}<div class="empty"><div class="em-ic">${ic('bag')}</div><h3>السلة فاضية</h3><p class="muted">ابدأ من المطعم أو الملحمة</p><div class="row2"><button class="btn red" data-act="tab" data-v="menu">المطعم</button><button class="btn line" data-act="tab" data-v="butcher">الملحمة</button></div></div>`;
  const pay=M.pay||'cash';
  return `${topbar('السلة')}<div class="scroll pad has-bar">
-  ${S.cart.map((i,k)=>{const m=i.k==='sacr'?{img:'butcher'}:item(i);return `<div class="cline rv">${m&&m.img?ph(m.img,'cl-img'):`<div class="ph cl-img emo">${m?m.e:''}</div>`}<div class="cl-b"><span class="kind ${i.k}">${i.k==='menu'?'المطعم':i.k==='meat'?'الملحمة':'ذبيحة'}</span><b>${esc(lineName(i))}</b><small>${esc(lineDesc(i))}</small><em>${omr(lineTotal(i))}</em></div>
+  ${S.cart.map((i,k)=>{const m=i.k==='sacr'?{img:'butcher'}:item(i);return `<div class="cline rv">${m&&m.img?ph(m.img,'cl-img'):`<div class="ph cl-img emo">${m?m.e:''}</div>`}<div class="cl-b"><span class="kind k-${i.k}">${i.k==='menu'?'المطعم':i.k==='meat'?'الملحمة':'ذبيحة'}</span><b>${esc(lineName(i))}</b><small>${esc(lineDesc(i))}</small><em>${omr(lineTotal(i))}</em></div>
    <div class="cl-q">${i.k==='menu'?`<button data-act="cq" data-k="${k}" data-n="1">${ic('plus')}</button><b>${i.q}</b><button data-act="cq" data-k="${k}" data-n="-1">${ic('minus')}</button>`:`<button class="del" data-act="cdel" data-k="${k}">${ic('x')}</button>`}</div></div>`}).join('')}
   <div class="blk"><div class="blk-h"><b>طريقة الاستلام</b></div><div class="otype in">${Object.entries(TYPE).map(([k,x])=>`<button class="${t===k?'on':''}" data-act="cotype" data-t="${k}">${ic(x.i)}<span>${x.n}</span></button>`).join('')}</div>
    ${t==='delivery'?`<div class="addr" data-act="addrSheet">${ic('pin')}<div><b>${esc(S.user.addr.area)}، ${esc(S.settings.city)}</b><small>${esc(S.user.addr.street)}</small></div><span class="link">تغيير</span></div>`:t==='dine'?`<label class="fld"><span>رقم الطاولة</span><input id="tblNo" value="6" inputmode="numeric"></label>`:`<div class="addr">${ic('store')}<div><b>${esc(S.settings.branch)}</b><small>جاهز خلال 25–35 دقيقة</small></div></div>`}
@@ -147,7 +147,7 @@ V.cart=()=>{const t=S.otype||'delivery';const o=calc({items:S.cart,type:t,code:M
   <div class="coupon"><input id="code" placeholder="كود الخصم (جرّب INN10)" value="${esc(M.code||'')}"><button class="btn small line" data-act="code">تطبيق</button></div>
   <div class="sum"><div><span>المجموع</span><b>${omr(o.sub)}</b></div>${o.disc?`<div class="g"><span>خصم INN10</span><b>- ${omr(o.disc)}</b></div>`:''}<div><span>التوصيل</span><b>${t!=='delivery'?'—':o.fee?omr(o.fee):'مجاني'}</b></div><div><span>ضريبة القيمة المضافة ${S.settings.vat}%</span><b>${omr(o.vat)}</b></div><div class="tot"><span>الإجمالي</span><b>${omr(o.total)}</b></div></div>
   ${t==='delivery'&&o.sub<S.settings.freeOver?`<p class="muted small c">باقي ${omr(S.settings.freeOver-o.sub)} على التوصيل المجاني</p>`:''}
- </div><div class="buybar"><div><small>${S.cart.length} أصناف</small><b>${omr(o.total)}</b></div><button class="btn red grow" data-act="place">تأكيد الطلب</button></div>`};
+ </div><div class="buybar"><div><small>${S.cart.length===1?'صنف واحد':S.cart.length+' أصناف'}</small><b>${omr(o.total)}</b></div><button class="btn red grow" data-act="place">تأكيد الطلب</button></div>`};
 ACT.cq=d=>{const i=S.cart[+d.k];i.q+=+d.n;if(i.q<1)S.cart.splice(+d.k,1);save();rerender()};
 ACT.cdel=d=>{S.cart.splice(+d.k,1);save();rerender()};
 ACT.cotype=d=>{S.otype=d.t;save();rerender()};
@@ -196,7 +196,7 @@ ACT.bookDone=()=>{closeSheet();go('home',{},{root:true})};
 
 /* ---------- profile & notifications ---------- */
 V.profile=()=>{const mine=S.orders.filter(o=>o.mine);return `<div class="scroll has-tabs"><header class="ptitle"><h1>حسابي</h1></header><div class="pad">
- <div class="loyal rv" data-tilt><div class="ly-sh"></div><img src="img/logo.png" alt=""><div class="ly-b"><small>بطاقة الولاء الذهبية</small><b>${esc(S.user.name||'ضيفنا')}</b><span>${esc(S.user.phone)}</span></div><div class="ly-p"><b data-count="${S.user.points}">${S.user.points}</b><small>نقطة</small></div></div>
+ <div class="loyal rv" data-tilt><div class="ly-sh"></div><img src="img/logo.png" alt=""><div class="ly-b"><small>بطاقة الولاء الذهبية</small><b>${esc(S.user.name||'ضيفنا')}</b><span><bdi dir="ltr">${esc(S.user.phone)}</bdi></span></div><div class="ly-p"><b data-count="${S.user.points}">${S.user.points}</b><small>نقطة</small></div></div>
  <p class="muted small c">كل 1 ر.ع = 10 نقاط · كل 500 نقطة = وجبة مشاوي مجاناً</p>
  <div class="menu-list">
   <button data-act="tab" data-v="orders">${ic('list')}<span>طلباتي</span><small>${mine.length}</small></button>

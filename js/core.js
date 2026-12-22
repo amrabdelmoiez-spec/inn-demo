@@ -12,7 +12,7 @@ const P={
 back:'<path d="M9 5l7 7-7 7"/>',chev:'<path d="M15 5l-7 7 7 7"/>',
 home:'<path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 01-1 1h-5v-6h-5v6h-5a1 1 0 01-1-1z"/>',
 menu:'<path d="M7 3v8a2 2 0 002 2h0a2 2 0 002-2V3M9 13v8"/><path d="M17 3c-2 1.5-3 4-3 7v3h3v8"/>',
-knife:'<path d="M14 3l7 7-9.5 9.5a2.1 2.1 0 01-3 0L4 15z"/><path d="M4 15l-1.5 6 6-1.5"/><circle cx="15.5" cy="8.5" r="1.1"/>',
+knife:'<path d="M3 5.5h11.5v8H5a2 2 0 01-2-2z"/><path d="M14.5 8h6.5v3h-6.5"/><circle cx="6.2" cy="8.4" r="1.1"/>',
 bag:'<path d="M5 8h14l-1 12.5a1 1 0 01-1 .9H7a1 1 0 01-1-.9z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
 list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/>',
@@ -119,7 +119,7 @@ ACT.tab=d=>go(d.v,{},{root:true});
 /* ---------- mode switch ---------- */
 function setMode(m){if(M.mode===m)return;M.mode=m;closeSheet();render('');}
 function updSwitch(){const s=$('#switch');if(!s)return;$$('#switch button').forEach(b=>b.classList.toggle('on',b.dataset.m===M.mode));
- const on=$('#switch button.on'),pill=$('#switch .pill');if(on&&pill){pill.style.width=on.offsetWidth+'px';pill.style.transform=`translateX(${on.offsetLeft-4}px)`}
+ const on=$('#switch button.on'),pill=$('#switch .pill');if(on&&pill){pill.style.width=on.offsetWidth+'px';pill.style.transform=`translateX(${on.offsetLeft}px)`}
  const dot=$('#switch .dot');if(dot){const n=S?S.orders.filter(o=>o.status==='new').length:0;dot.textContent=n;dot.style.display=n&&M.mode==='c'?'grid':'none'}}
 
 /* ---------- fx: embers & burst ---------- */
